@@ -6,6 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		71B50F1A2E6FFDA70036E18C /* KMPNativeCoroutinesAsync in Frameworks */ = {isa = PBXBuildFile; productRef = 71B50F192E6FFDA70036E18C /* KMPNativeCoroutinesAsync */; };
+		71B50F1C2E6FFDA70036E18C /* KMPNativeCoroutinesCombine in Frameworks */ = {isa = PBXBuildFile; productRef = 71B50F1B2E6FFDA70036E18C /* KMPNativeCoroutinesCombine */; };
+		71B50F1E2E6FFDA70036E18C /* KMPNativeCoroutinesCore in Frameworks */ = {isa = PBXBuildFile; productRef = 71B50F1D2E6FFDA70036E18C /* KMPNativeCoroutinesCore */; };
+		71B50F212E6FFDA80036E18C /* shared.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 71B50F202E6FFDA80036E18C /* shared.framework */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		71B50EFC2E6FFBAD0036E18C /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +34,7 @@
 		71B50EEB2E6FFBAB0036E18C /* KMPLeakTest.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KMPLeakTest.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		71B50EFB2E6FFBAD0036E18C /* KMPLeakTestTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KMPLeakTestTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		71B50F052E6FFBAD0036E18C /* KMPLeakTestUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KMPLeakTestUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		71B50F202E6FFDA80036E18C /* shared.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = shared.framework; path = "shared/build/xcode-frameworks/Debug-iphonesimulator/shared.framework"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -52,6 +60,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				71B50F1A2E6FFDA70036E18C /* KMPNativeCoroutinesAsync in Frameworks */,
+				71B50F1C2E6FFDA70036E18C /* KMPNativeCoroutinesCombine in Frameworks */,
+				71B50F1E2E6FFDA70036E18C /* KMPNativeCoroutinesCore in Frameworks */,
+				71B50F212E6FFDA80036E18C /* shared.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -99,6 +111,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 71B50F0F2E6FFBAD0036E18C /* Build configuration list for PBXNativeTarget "KMPLeakTest" */;
 			buildPhases = (
+				71B50F1F2E6FFDA80036E18C /* Build KMP Shared Framework */,
 				71B50EE72E6FFBAB0036E18C /* Sources */,
 				71B50EE82E6FFBAB0036E18C /* Frameworks */,
 				71B50EE92E6FFBAB0036E18C /* Resources */,
@@ -112,6 +125,9 @@
 			);
 			name = KMPLeakTest;
 			packageProductDependencies = (
+				71B50F192E6FFDA70036E18C /* KMPNativeCoroutinesAsync */,
+				71B50F1B2E6FFDA70036E18C /* KMPNativeCoroutinesCombine */,
+				71B50F1D2E6FFDA70036E18C /* KMPNativeCoroutinesCore */,
 			);
 			productName = KMPLeakTest;
 			productReference = 71B50EEB2E6FFBAB0036E18C /* KMPLeakTest.app */;
@@ -195,6 +211,9 @@
 			);
 			mainGroup = 71B50EE22E6FFBAB0036E18C;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				71B50F182E6FFDA70036E18C /* XCRemoteSwiftPackageReference "KMP-NativeCoroutines" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 71B50EEC2E6FFBAB0036E18C /* Products */;
 			projectDirPath = "";
@@ -214,6 +233,25 @@
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
+		};
+		71B50F1F2E6FFDA80036E18C /* Build KMP Shared Framework */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build KMP Shared Framework";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "cd \"$SRCROOT\"\n./gradlew :shared:embedAndSignAppleFrameworkForXcode\n";
 		};
 		71B50EF92E6FFBAD0036E18C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
@@ -403,6 +441,11 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -431,6 +474,11 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -552,6 +600,35 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		71B50F182E6FFDA70036E18C /* XCRemoteSwiftPackageReference "KMP-NativeCoroutines" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/rickclephas/KMP-NativeCoroutines";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		71B50F192E6FFDA70036E18C /* KMPNativeCoroutinesAsync */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 71B50F182E6FFDA70036E18C /* XCRemoteSwiftPackageReference "KMP-NativeCoroutines" */;
+			productName = KMPNativeCoroutinesAsync;
+		};
+		71B50F1B2E6FFDA70036E18C /* KMPNativeCoroutinesCombine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 71B50F182E6FFDA70036E18C /* XCRemoteSwiftPackageReference "KMP-NativeCoroutines" */;
+			productName = KMPNativeCoroutinesCombine;
+		};
+		71B50F1D2E6FFDA70036E18C /* KMPNativeCoroutinesCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 71B50F182E6FFDA70036E18C /* XCRemoteSwiftPackageReference "KMP-NativeCoroutines" */;
+			productName = KMPNativeCoroutinesCore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 71B50EE32E6FFBAB0036E18C /* Project object */;
 }
